@@ -1,24 +1,35 @@
-[tool.black]
-line-length = 120
-
-[tool.poetry]
+[project]
 name = "advent_of_code"
 version = "0.1.0"
 description = ""
-authors = ["Meulen <stef.van.der.meulen@ordina.nl>"]
+authors = [{ name = "Meulen", email = "stef.van.der.meulen@ordina.nl" }]
+requires-python = ">=3.11,<4"
 readme = "README.md"
-packages = [
-    { include = "solutions", from = "src" },
+dependencies = [
+    "ruff>=0.1.6,<0.2",
+    "pydantic>=2.10.3,<3",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-ruff = "^0.1.6"
-pydantic = "^2.10.3"
+[tool.black]
+line-length = 120
 
-[tool.poetry.group.dev.dependencies]
-pytest = "^7.4.3"
-mypy = "^1.7.1"
+[dependency-groups]
+dev = [
+    "pytest>=7.4.3,<8",
+    "mypy>=1.7.1,<2",
+]
+
+[tool.uv]
+default-groups = "all"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/solutions"]
+
+[tool.hatch.build.targets.wheel]
+include = ["src/solutions"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/solutions" = "solutions"
 
 [tool.ruff]
 exclude = [
